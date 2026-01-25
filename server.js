@@ -1,19 +1,34 @@
-require('dotenv').config()
-
+require('dotenv').config();
 const express = require('express');
-const path = require('path');
 
 const app = express();
-const port = process.env.PORT;
 
-// Serve static files
-app.use(express.static(path.join(__dirname, "public")));
+/* JSON parser */
+app.use(express.json());
 
-// Serve the main page
-app.get('/about',(req, res) => {
-  res.sendFile(path.join(__dirname, 'views', 'index.html'));
+/* GET / */
+app.get('/', (req, res) => {
+  res.send('My Week 2 API!');
 });
 
-app.listen (port, () => {
-  console.log('server running on http:localhost:${PORT}');
+/* POST /user */
+app.post('/user', (req, res) => {
+  const name = req.body.name;
+  const email = req.body.email;
+
+  if (!name || !email) {
+    return res.status(400).send('Name and email are required');
+  }
+
+  res.send(`Hello, ${name}!`);
+});
+
+/* GET /user/:id */
+app.get('/user/:id', (req, res) => {
+  res.send(`User ${req.params.id} profile`);
+});
+
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });

@@ -30,6 +30,7 @@
     "cookie-signature": "^1.2.2",
     "debug": "^4.4.3",
     "depd": "^2.0.0",
+    "dotenv": "^17.2.3",
     "dunder-proto": "^1.0.1",
     "ee-first": "^1.1.1",
     "encodeurl": "^2.0.0",
@@ -85,5 +86,5 @@
     "vary": "^1.1.2",
     "wrappy": "^1.0.2"
   },
-"dev": "nodemon server.js"
+  "dev": "nodemon server.js"
 }
